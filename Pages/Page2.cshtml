@@ -1,0 +1,81 @@
+﻿@page
+@model WebApplication1.Pages.Page2Model
+@{
+}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-primary text-white text-center py-4">
+            <h1 class="fw-bold">Razor Pages Data Binding Demo</h1>
+            <p class="mb-0">ASP.NET Core Razor Pages</p>
+        </div>
+
+        <div class="card-body p-5">
+
+            <!-- One Way Binding -->
+            <div class="mb-5">
+                <h2 class="text-primary">One-Way Data Binding</h2>
+                <p class="text-muted">
+                    Data is coming from <strong>Server → Client</strong>
+                </p>
+
+                <div class="card bg-light border-0 p-3">
+                    <h5>Pre-filled Data</h5>
+
+                    <p class="mb-1">
+                        <strong>Name:</strong> @Model.Name
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Email:</strong> @Model.Email
+                    </p>
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- Two Way Binding -->
+            <div class="mt-5">
+
+                <h2 class="text-success">Two-Way Data Binding</h2>
+
+                <p class="text-muted">
+                    Data is sent from
+                    <strong>Client → Server → Client</strong>
+                </p>
+
+                <form method="post">
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-bold"></label>
+                        <input asp-for="Name" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-bold"></label>
+                        <input asp-for="Email" class="form-control" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary px-4">
+                        Submit
+                    </button>
+
+                </form>
+
+                @if (!string.IsNullOrEmpty(Model.Message))
+                {
+                    <div class="alert alert-success mt-4">
+                        <strong>Output:</strong><br />
+                        @Model.Message
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
